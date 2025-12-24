@@ -1,0 +1,50 @@
+[
+  {
+    "ContainingType": "Pagewith_Ado.net.Controllers.CustomerApiController",
+    "Method": "GetByQuery",
+    "RelativePath": "api/customer/get",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "id",
+        "Type": "System.Int32",
+        "IsRequired": false
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "Pagewith_Ado.net.Controllers.CustomerApiController",
+    "Method": "GetByRoute",
+    "RelativePath": "api/customer/get/{id}",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "id",
+        "Type": "System.Int32",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "Pagewith_Ado.net.Controllers.CustomerApiController",
+    "Method": "Save",
+    "RelativePath": "api/customer/save",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "c",
+        "Type": "Pagewith_Ado.net.Models.CustomerModel",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  }
+]

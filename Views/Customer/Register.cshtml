@@ -1,0 +1,112 @@
+﻿@{
+    ViewData["Title"] = "Customer Enrollment";
+}
+
+<script src="~/js/encryption.js"></script>
+
+<h2>Customer Registration & Search</h2>
+
+
+<div class="d-flex mb-3 justify-content-end align-items-start" style="width: 100%;">
+    <input id="cid"
+           placeholder="Enter ID"
+           class="form-control form-control-sm me-2"
+           style="width: 150px;" />
+    <button class="btn btn-primary btn-sm" onclick="loadCustomer()">
+        🔍
+    </button>
+</div>
+
+
+
+
+<form id="customerForm">
+    <input class="form-control" id="Name" placeholder="Name" /><br />
+    <input class="form-control" id="Mobile" placeholder="Mobile" /><br />
+    <input class="form-control" id="Email" placeholder="Email" /><br />
+
+    <label for="ProofType" class="form-label">Proof Type</label>
+    <select id="ProofType" class="form-control">
+        <option>Aadhaar</option>
+        <option>PAN</option>
+        <option>Passport</option>
+    </select><br />
+
+    <input class="form-control" id="ProofRef" placeholder="Proof Ref No" /><br />
+    <textarea class="form-control" id="Address" placeholder="Address"></textarea><br />
+
+    <button type="button" onclick="submitCustomer()" class="btn btn-success">Save</button>
+</form>
+
+<hr />
+
+@* <!-- Display after Search -->
+<div id="result"></div> *@
+
+<script>
+
+
+    async function loadCustomer() {
+        let id = $("#cid").val();
+        if (!id) {
+            alert("Enter a Customer ID");
+            return;
+        }
+
+        let res = await fetch("/api/customer/get/" + id);
+
+        if (!res.ok) {
+            alert("Customer Not Found");
+            return;
+        }
+
+        let data = await res.json();
+
+        
+        $("#Name").val(decrypt(data.name));
+        $("#Mobile").val(decrypt(data.mobile));
+        $("#Email").val(decrypt(data.email));
+        $("#ProofType").val(decrypt(data.proofType));
+        $("#ProofRef").val(decrypt(data.proofRef));
+        $("#Address").val(decrypt(data.address));
+
+
+        $("#result").html(`
+                <h4>Searched Customer Details</h4>
+                <b>Name:</b> ${decrypt(data.name)}<br>
+                <b>Mobile:</b> ${decrypt(data.mobile)}<br>
+                <b>Email:</b> ${decrypt(data.email)}<br>
+                <b>Proof Type:</b> ${decrypt(data.proofType)}<br>
+                <b>Proof Ref:</b> ${decrypt(data.proofRef)}<br>
+                <b>Address:</b> ${decrypt(data.address)}<br>
+            `);
+    }
+
+
+    async function submitCustomer() {
+        let customer = {
+            Name: encrypt($("#Name").val()),
+            Mobile: encrypt($("#Mobile").val()),
+            Email: encrypt($("#Email").val()),
+            ProofType: encrypt($("#ProofType").val()),
+            ProofRef: encrypt($("#ProofRef").val()),
+            Address: encrypt($("#Address").val())
+        };
+
+        let res = await fetch("/api/customer/save", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(customer)
+        });
+
+        let data = await res.json();
+        console.log(data);
+
+        if (data.success) {
+            alert("Customer Saved Successfully!");
+            location.reload();
+        } else {
+            alert("Failed to save customer.");
+        }
+    }
+</script>

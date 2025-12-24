@@ -1,0 +1,31 @@
+﻿<h2>Get Customer</h2>
+<script src="~/js/encryption.js"></script>
+
+<input id="cid" placeholder="Customer ID" class="form-control" />
+<br>
+
+<button class="btn btn-info" onclick="loadCustomer()">Search</button>
+
+<div id="result"></div>
+
+<script>
+    async function loadCustomer() {
+        let id = $("#cid").val();
+
+        // Correct route
+        let res = await fetch("/api/customer/get/" + id);
+
+        let data = await res.json();
+
+        $("#result").html(`
+        <b>Name:</b> ${decrypt(data.name)}<br>
+        <b>Mobile:</b> ${decrypt(data.mobile)}<br>
+        <b>Email:</b> ${decrypt(data.email)}<br>
+        <b>Proof Type:</b> ${decrypt(data.proofType)}<br>
+        <b>Proof Ref:</b> ${decrypt(data.proofRef)}<br>
+        <b>Address:</b> ${decrypt(data.address)}<br>
+    `);
+
+    }
+</script>
+

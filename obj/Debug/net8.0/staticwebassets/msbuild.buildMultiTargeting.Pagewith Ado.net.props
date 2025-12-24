@@ -1,0 +1,3 @@
+﻿<Project>
+  <Import Project="..\build\Pagewith Ado.net.props" />
+</Project>
